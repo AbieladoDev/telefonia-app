@@ -28,7 +28,7 @@ export default function ProdutosPage() {
         <div className="relative">
           <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
           <Input
-            className="h-9 w-64 pl-8 text-sm"
+            className="h-9 w-full sm:w-64 pl-8 text-sm"
             placeholder="Buscar produto..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -36,8 +36,8 @@ export default function ProdutosPage() {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-border">
-        <table className="w-full">
+      <div className="overflow-x-auto rounded-lg border border-border">
+        <table className="w-full min-w-[600px]">
           <thead>
             <tr className="border-b border-border bg-muted/50">
               <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground">Categoria</th>

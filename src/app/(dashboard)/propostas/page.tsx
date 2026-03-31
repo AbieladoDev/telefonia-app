@@ -68,44 +68,45 @@ export default function PropostasPage() {
         <p className="text-sm text-muted-foreground">Gerencie todas as propostas comerciais</p>
       </div>
 
-      <div className="flex items-center justify-between gap-4">
+      <div className="space-y-3">
         <div className="flex items-center gap-2">
-          <div className="relative">
+          <div className="relative flex-1 sm:flex-initial">
             <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
             <Input
-              className="h-9 w-64 pl-8 text-sm"
+              className="h-9 w-full sm:w-64 pl-8 text-sm"
               placeholder="Buscar proposta..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
-          <div className="flex items-center gap-1">
-            {filters.map((f) => (
-              <button
-                key={f.key}
-                onClick={() => setStatusFilter(f.key)}
-                className={`rounded-md px-2.5 py-1.5 text-xs font-medium ${
-                  statusFilter === f.key
-                    ? 'bg-primary text-primary-foreground'
-                    : 'text-muted-foreground hover:bg-muted'
-                }`}
-              >
-                {f.label}
-                <span className="ml-1.5 tabular-nums">
-                  {statusCounts[f.key as keyof typeof statusCounts]}
-                </span>
-              </button>
-            ))}
-          </div>
+          <Button size="sm" className="h-9 gap-1.5 text-sm shrink-0" render={<Link href="/propostas/new" />}>
+            <Plus className="h-4 w-4" />
+            <span className="hidden sm:inline">Nova Proposta</span>
+            <span className="sm:hidden">Nova</span>
+          </Button>
         </div>
-        <Button size="sm" className="h-9 gap-1.5 text-sm" render={<Link href="/propostas/new" />}>
-          <Plus className="h-4 w-4" />
-          Nova Proposta
-        </Button>
+        <div className="flex items-center gap-1 overflow-x-auto pb-1">
+          {filters.map((f) => (
+            <button
+              key={f.key}
+              onClick={() => setStatusFilter(f.key)}
+              className={`shrink-0 rounded-md px-2.5 py-1.5 text-xs font-medium ${
+                statusFilter === f.key
+                  ? 'bg-primary text-primary-foreground'
+                  : 'text-muted-foreground hover:bg-muted'
+              }`}
+            >
+              {f.label}
+              <span className="ml-1.5 tabular-nums">
+                {statusCounts[f.key as keyof typeof statusCounts]}
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-border">
-        <table className="w-full">
+      <div className="overflow-x-auto rounded-lg border border-border">
+        <table className="w-full min-w-[640px]">
           <thead>
             <tr className="border-b border-border bg-muted/50">
               <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground">Lead</th>

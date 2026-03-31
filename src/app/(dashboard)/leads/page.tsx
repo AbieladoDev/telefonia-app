@@ -88,62 +88,62 @@ export default function LeadsPage() {
       </div>
 
       {/* Toolbar */}
-      <div className="flex items-center justify-between gap-4">
+      <div className="space-y-3">
         <div className="flex items-center gap-2">
-          <div className="relative">
+          <div className="relative flex-1 sm:flex-initial">
             <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
             <Input
-              className="h-9 w-64 pl-8 text-sm"
+              className="h-9 w-full sm:w-64 pl-8 text-sm"
               placeholder="Buscar lead..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
-          {viewMode === 'table' && (
-            <div className="flex items-center gap-1">
-              {filters.map((f) => (
-                <button
-                  key={f.key}
-                  onClick={() => setStatusFilter(f.key)}
-                  className={`rounded-md px-2.5 py-1.5 text-xs font-medium ${
-                    statusFilter === f.key
-                      ? 'bg-primary text-primary-foreground'
-                      : 'text-muted-foreground hover:bg-muted'
-                  }`}
-                >
-                  {f.label}
-                  <span className="ml-1.5 tabular-nums">{statusCounts[f.key]}</span>
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
 
-        {/* View toggle */}
-        <div className="flex items-center rounded-md border border-border">
-          <button
-            onClick={() => setViewMode('table')}
-            className={`flex h-8 w-8 items-center justify-center rounded-l-md transition-colors ${
-              viewMode === 'table' ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <List className="h-4 w-4" />
-          </button>
-          <button
-            onClick={() => { setViewMode('kanban'); setStatusFilter('todos'); }}
-            className={`flex h-8 w-8 items-center justify-center rounded-r-md border-l border-border transition-colors ${
-              viewMode === 'kanban' ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <Columns3 className="h-4 w-4" />
-          </button>
+          {/* View toggle */}
+          <div className="flex shrink-0 items-center rounded-md border border-border">
+            <button
+              onClick={() => setViewMode('table')}
+              className={`flex h-8 w-8 items-center justify-center rounded-l-md transition-colors ${
+                viewMode === 'table' ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              <List className="h-4 w-4" />
+            </button>
+            <button
+              onClick={() => { setViewMode('kanban'); setStatusFilter('todos'); }}
+              className={`flex h-8 w-8 items-center justify-center rounded-r-md border-l border-border transition-colors ${
+                viewMode === 'kanban' ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              <Columns3 className="h-4 w-4" />
+            </button>
+          </div>
         </div>
+        {viewMode === 'table' && (
+          <div className="flex items-center gap-1 overflow-x-auto pb-1">
+            {filters.map((f) => (
+              <button
+                key={f.key}
+                onClick={() => setStatusFilter(f.key)}
+                className={`shrink-0 rounded-md px-2.5 py-1.5 text-xs font-medium ${
+                  statusFilter === f.key
+                    ? 'bg-primary text-primary-foreground'
+                    : 'text-muted-foreground hover:bg-muted'
+                }`}
+              >
+                {f.label}
+                <span className="ml-1.5 tabular-nums">{statusCounts[f.key]}</span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Table view */}
       {viewMode === 'table' && (
-        <div className="overflow-hidden rounded-lg border border-border">
-          <table className="w-full">
+        <div className="overflow-x-auto rounded-lg border border-border">
+          <table className="w-full min-w-[540px]">
             <thead>
               <tr className="border-b border-border bg-muted/50">
                 <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground">Razão Social</th>

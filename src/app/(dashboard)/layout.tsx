@@ -27,7 +27,7 @@ export default function DashboardLayout({
     <div className="flex h-screen flex-col">
       <TopHeader />
       <main className="flex-1 min-h-0 overflow-auto">
-        <div className="mx-auto max-w-7xl p-6">
+        <div className="mx-auto max-w-7xl px-4 py-4 sm:p-6">
           {children}
         </div>
       </main>
